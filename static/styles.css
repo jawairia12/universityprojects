@@ -175,6 +175,19 @@ body {
 .page-pill.warn { background: rgba(249,115,22,0.16); color: #fdba74; }
 .page-pill.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; }
 .prose p, .prose li { color: #cbd5e1; line-height: 1.65; }
+.compare-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.compare-col { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 6px; }
+.compare-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+.compare-select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 11px 12px; border-radius: 10px; font-size: 14px; }
+.compare-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.compare-banner.improved { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.08); }
+.compare-banner.regressed { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.08); }
+.delta-pill { font-size: 20px; font-weight: 800; padding: 8px 16px; border-radius: 10px; background: var(--surface-2); color: var(--accent); }
+.delta-pill.up { color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+.delta-pill.down { color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+.diff-card-fixed { border-left: 4px solid var(--passed); }
+.diff-card-new { border-left: 4px solid var(--critical); }
+.diff-card-rem { border-left: 4px solid var(--medium); }
 .footer { text-align: center; padding: 18px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
 @media print {
   body { background: #fff; color: #000; }
