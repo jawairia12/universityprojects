@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" id="docHtml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAST Shield (Python) — Complete Documentation &amp; Viva Code Finder (Urdu / English)</title>
+  <style>
+    :root { --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #263248; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 2; }
+    html[lang="en"] body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.65; }
+    .topbar { background: rgba(17,24,39,0.95); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    .topbar-title { font-size: 18px; font-weight: 700; color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; direction: ltr; }
+    .lang-switch { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .lang-btn { background: transparent; color: var(--muted); border: none; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .lang-btn.active { background: #0284c7; color: #fff; }
+    .btn { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid var(--border); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
+    .container { max-width: 980px; margin: 28px auto; padding: 0 20px 48px; }
+    .hidden { display: none !important; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 20px; }
+    .search-card { border-color: rgba(56,189,248,0.55); background: linear-gradient(180deg, rgba(14,165,233,0.08), var(--surface)); }
+    .search-input-wrap { display: flex; gap: 10px; margin-top: 10px; direction: ltr; }
+    .viva-input { flex: 1; background: var(--bg); border: 1px solid var(--accent); color: var(--text); padding: 13px 16px; border-radius: 10px; font-size: 15px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .viva-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(56,189,248,0.25); }
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; direction: ltr; }
+    .q-pill { background: var(--surface-2); color: #bae6fd; border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .q-pill:hover, .q-pill.active { background: #0284c7; color: #fff; border-color: var(--accent); }
+    .viva-results { margin-top: 16px; display: grid; gap: 14px; }
+    .viva-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .viva-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .code-wrap { direction: ltr; text-align: left; background: #050a14; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; color: #a5f3fc; margin: 10px 0 0; }
+    h1 { margin: 0 0 8px; font-size: 25px; color: var(--accent); }
+    h2 { margin: 0 0 12px; font-size: 20px; color: #7dd3fc; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { margin: 12px 0 6px; font-size: 16px; color: #34d399; }
+    p, li { font-size: 15px; color: #e2e8f0; }
+    html[lang="ur"] ul, html[lang="ur"] ol { padding-right: 22px; margin: 8px 0; }
+    html[lang="en"] ul, html[lang="en"] ol { padding-left: 22px; margin: 8px 0; }
+    .en { direction: ltr; display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); color: #93c5fd; padding: 1px 7px; border-radius: 5px; font-size: 13px; line-height: 1.5; }
+    .step-box { background: var(--bg); border: 1px solid var(--border); border-right: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+    html[lang="en"] .step-box { border-right: 1px solid var(--border); border-left: 4px solid var(--accent); }
+    .highlight { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); border-radius: 10px; padding: 14px 18px; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; vertical-align: top; }
+    html[lang="en"] th, html[lang="en"] td { text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .no-print { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card, .step-box, .highlight { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+      h1, h2 { color: #0369a1 !important; }
+      h3 { color: #047857 !important; }
+      p, li, td { color: #1e293b !important; }
+      th { background: #f1f5f9 !important; color: #0f172a !important; }
+      .en { background: #f1f5f9 !important; color: #0369a1 !important; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div id="topbarTitle" class="topbar-title">🛡️ DAST Shield (Python) — مکمل اردو گائیڈ اور Viva Code Finder</div>
+    <div class="actions">
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="ur">اردو (Urdu)</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+      <a href="/" class="btn btn-secondary">← Back to Scanner</a>
+      <button type="button" onclick="window.print()" class="btn btn-primary">📄 Download / View as PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- INSTANT VIVA SEARCH BAR -->
+    <section class="card search-card no-print">
+      <h2 id="searchHeading">🔍 Instant Viva Code &amp; Answer Finder (فوری Python کوڈ سرچ بار)</h2>
+      <p id="searchSub" style="margin:0;">وائیوا میں سر جو بھی پوچھیں، بس یہاں لفظ یا پورا جملہ لکھیں (مثلاً <span class="en">ssrf ka code do</span>، <span class="en">ssl</span>، <span class="en">cookie</span>، <span class="en">crawler</span>، <span class="en">autofix</span>) — فوری جواب اور اصل <strong>Python کوڈ</strong> نیچے نکل آئے گا!</p>
+      <div class="search-input-wrap">
+        <input type="search" id="vivaSearchInput" class="viva-input" placeholder="Ask anything... e.g. ssrf ka code do, ssl, headers, cookie, crawler, autofix, score, old library" autocomplete="off" />
+        <button type="button" id="vivaClearBtn" class="btn btn-secondary">Clear</button>
+      </div>
+      <div id="quickPills" class="quick-pills"></div>
+      <div id="vivaResults" class="viva-results"></div>
+    </section>
+
+    <!-- ================= URDU DOCUMENTATION ================= -->
+    <div id="doc-ur">
+      <section class="card">
+        <h1>DAST Shield (Python + Flask) — ڈائنامک ایپلیکیشن سیکیورٹی ٹیسٹنگ گائیڈ</h1>
+        <p>
+          <strong>DAST Shield</strong> ایک محفوظ، ایتھیکل (Ethical) اور نان-ڈسٹرکٹیو (<span class="en">Non-Destructive</span>)
+          ویب سیکیورٹی آڈٹ ٹول ہے جو <strong>Python 3 + Flask</strong> میں بنایا گیا ہے اور Vercel Serverless پر لائیو ہوسٹڈ ہے۔
+          یہ کسی بھی لائیو ویب سائٹ کو باہر سے چیک کر کے اس کی سیکیورٹی کمزوریاں (<span class="en">Misconfigurations</span>) تلاش کرتا ہے
+          اور ان کا حل (<span class="en">Auto-Fix Code</span>) فراہم کرتا ہے۔
+        </p>
+        <div class="highlight">
+          <strong>اہم فرق (وائیوا کے لیے):</strong><br />
+          • <span class="en">SAST (Static Testing)</span>: ویب سائٹ کا سورس کوڈ پڑھ کر غلطیاں ڈھونڈتا ہے۔<br />
+          • <span class="en">DAST (Dynamic Testing — ہمارا پراجیکٹ)</span>: چلتی ہوئی لائیو ویب سائٹ پر محفوظ <span class="en">HTTP/HTTPS</span> ریکوئسٹ بھیج کر اس کے ریسپانس، ہیڈرز، <span class="en">SSL</span>، کوکیز اور <span class="en">HTML</span> کا تجزیہ کرتا ہے۔
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>1. ڈومین (Domain / URL) کہاں اور کیسے Add کریں؟</h2>
+        <ol>
+          <li>ہوم پیج (<span class="en">New Scan</span> ٹیب) پر موجود <strong>URL ان پٹ باکس</strong> میں ویب سائٹ کا مکمل ایڈریس لکھیں، مثلاً <span class="en">https://universityprojects.site</span>۔</li>
+          <li><strong>Scan Mode</strong> منتخب کریں: <span class="en">Full Website Crawl (Up to 6 Pages)</span> یا <span class="en">Single Page Only</span>۔</li>
+          <li><strong>Authorization Checkbox</strong> پر ٹک لگائیں (تصدیق کے لیے کہ آپ کو اسکین کی اجازت ہے)۔</li>
+          <li>لائیو وائیوا ڈیمو کے لیے <span class="en">Use Built-In Demo Target</span> پر کلک کریں (یہ <span class="en">/demo-target</span> بھر دے گا) اور <span class="en">Start Security Scan</span> دبا دیں۔</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>2. ڈومین Add کرنے کے بعد یہ ٹول مرحلہ وار کیا کرتا ہے؟</h2>
+        <div class="step-box"><h3>مرحلہ 1: URL ویلیڈیشن اور SSRF پروٹیکشن (<span class="en">scanner/url_validator.py</span>)</h3><p>Python کے <span class="en">ipaddress</span> اور <span class="en">socket.getaddrinfo</span> سے URL اور DNS چیک کر کے پرائیویٹ/لوکل IP (<span class="en">127.0.0.1</span>, <span class="en">192.168.x.x</span>) کو بلاک کرتا ہے تاکہ ہوسٹنگ سرور محفوظ رہے۔</p></div>
+        <div class="step-box"><h3>مرحلہ 2: ریٹ لیمیٹنگ اور محفوظ Python HTTP ریکوئسٹ (<span class="en">scanner/http_client.py</span>)</h3><p>اسپیم روکنے کے لیے ریٹ لمٹ چیک کرتا ہے اور <span class="en">urllib.request</span> سے محفوظ <span class="en">GET</span> ریکوئسٹ بھیج کر ہیڈرز، کوکیز اور HTML حاصل کرتا ہے۔</p></div>
+        <div class="step-box"><h3>مرحلہ 3: ملٹی پیج کرالر + 5 سیکیورٹی آڈٹس + پرانی لائبریریاں (<span class="en">scanner/engine.py</span>)</h3><p>SSL/TLS، 7 HTTP سیکیورٹی ہیڈرز، کوکی فلیگز، CORS/سرور بینر، Passive HTML اور <span class="en">OWASP A06</span> پرانی لائبریریاں (jQuery, Bootstrap, AngularJS, WordPress) پوری ویب سائٹ کے 6 پیجز تک چیک کرتا ہے اور ہر مسئلے کا <strong>Exact Page URL</strong> دکھاتا ہے۔</p></div>
+        <div class="step-box"><h3>مرحلہ 4: OWASP Top 10 اسکورنگ + ⚡ Auto-Fix Code Generator (<span class="en">scanner/autofix.py</span>)</h3><p>0–100 اسکور، A+ تا F گریڈ، اور ہر مسئلے کے لیے تیار شدہ <span class="en">Python (Flask)</span>، <span class="en">.htaccess</span>، <span class="en">Nginx</span> اور <span class="en">Library Upgrade (SRI)</span> کوڈ خودکار بناتا ہے۔</p></div>
+        <div class="step-box"><h3>مرحلہ 5: ہسٹری سیو اور رپورٹ ایکسپورٹ (<span class="en">scanner/storage.py</span> &amp; <span class="en">api/index.py</span>)</h3><p>رپورٹ کو ہسٹری میں سیو کرتا ہے اور <strong>HTML / JSON / PDF</strong> میں ڈاؤن لوڈ کی سہولت دیتا ہے۔</p></div>
+      </section>
+
+      <section class="card">
+        <h2>3. سمسٹر وائیوا (Viva) میں لائیو ڈیمو کیسے دکھائیں؟</h2>
+        <ol>
+          <li><strong>کمزور سائٹ ڈیمو:</strong> <span class="en">Use Built-In Demo Target</span> سے <span class="en">/demo-target</span> اسکین کریں — کم اسکور، پرانی لائبریریاں اور <strong>Auto-Fix Code</strong> دکھائیں۔</li>
+          <li><strong>محفوظ سائٹ ڈیمو:</strong> <span class="en">https://universityprojects.site</span> اسکین کریں — <strong>A / A+</strong> گریڈ دکھائیں۔</li>
+          <li><strong>رپورٹ ایکسپورٹ:</strong> <span class="en">Download HTML Report</span> یا <span class="en">Print / Save PDF</span> دکھائیں۔</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>4. یہ پراجیکٹ کیسے بنایا گیا ہے؟ (Python Architecture &amp; Tech Stack)</h2>
+        <ul>
+          <li><strong>Frontend:</strong> <span class="en">HTML5</span>، <span class="en">CSS3</span> (Dark Mode + Print PDF) اور <span class="en">Vanilla JavaScript (Fetch API)</span>۔</li>
+          <li><strong>Backend:</strong> <span class="en">Python 3</span> + <span class="en">Flask</span> — جس میں <span class="en">urllib</span>، <span class="en">ssl</span>، <span class="en">socket</span> اور <span class="en">ipaddress</span> اسٹینڈرڈ لائبریریاں استعمال کی گئی ہیں۔</li>
+          <li><strong>Deployment &amp; Storage:</strong> <span class="en">Vercel Serverless</span> + کسٹم ڈومین (<span class="en">universityprojects.site</span>) + <span class="en">/tmp</span> &amp; <span class="en">localStorage</span> ہسٹری۔</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. کون سی فائل کس کام کے لیے ہے؟ (مکمل Python فائل میپ)</h2>
+        <table>
+          <thead><tr><th>فائل کا نام</th><th>کام / مقصد</th></tr></thead>
+          <tbody>
+            <tr><td><span class="en">api/index.py</span></td><td>مین Python Flask ایپ (تمام API روٹس، سیکیورٹی ہیڈرز، ڈیمو پیج اور رپورٹ ایکسپورٹ)۔</td></tr>
+            <tr><td><span class="en">scanner/url_validator.py</span></td><td>URL ویلیڈیشن اور <span class="en">SSRF Protection</span> (پرائیویٹ IP بلاک)۔</td></tr>
+            <tr><td><span class="en">scanner/http_client.py</span></td><td><span class="en">urllib</span> کے ذریعے محفوظ GET ریکوئسٹ اور ری ڈائریکٹ SSRF چیک۔</td></tr>
+            <tr><td><span class="en">scanner/engine.py</span></td><td>Core Engine (7 ہیڈرز، SSL/TLS، کوکیز، CORS، HTML، OWASP اسکورنگ)۔</td></tr>
+            <tr><td><span class="en">scanner/crawler.py</span></td><td>ملٹی پیج کرالر (پوری ویب سائٹ کے 6 پیجز تک اسکین)۔</td></tr>
+            <tr><td><span class="en">scanner/tech_detector.py</span></td><td>پرانی لائبریریاں (jQuery, Bootstrap, AngularJS, WordPress — OWASP A06)۔</td></tr>
+            <tr><td><span class="en">scanner/autofix.py</span></td><td>Python Flask، Apache (.htaccess)، Nginx اور Library Upgrade کوڈ جنریٹر۔</td></tr>
+            <tr><td><span class="en">scanner/storage.py</span> &amp; <span class="en">html_report.py</span></td><td>سرورلیس اسٹوریج، ریٹ لیمیٹنگ اور HTML رپورٹ جنریٹر۔</td></tr>
+            <tr><td><span class="en">templates/</span> &amp; <span class="en">static/</span></td><td>ڈیش بورڈ UI (<span class="en">index.html</span>)، ڈیمو پیج، اردو/انگلش ڈاکس (<span class="en">docs.html</span>) اور <span class="en">app.js</span>۔</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>6. وائیوا کوڈ فائنڈر چیٹ شیٹ (Python فائل اور فنکشن)</h2>
+        <table>
+          <thead><tr><th>اگر سر یہ پوچھیں</th><th>فائل</th><th>سرچ کی ورڈ (<span class="en">Cmd+F</span>)</th></tr></thead>
+          <tbody>
+            <tr><td>SSRF پروٹیکشن</td><td><span class="en">scanner/url_validator.py</span></td><td><span class="en">def validate_target_url</span></td></tr>
+            <tr><td>HTTP / urllib ریکوئسٹ</td><td><span class="en">scanner/http_client.py</span></td><td><span class="en">def fetch_once</span></td></tr>
+            <tr><td>Security Headers</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def analyze_headers</span></td></tr>
+            <tr><td>SSL / TLS چیک</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def analyze_tls</span></td></tr>
+            <tr><td>Cookies چیک</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def analyze_cookies</span></td></tr>
+            <tr><td>Multi-Page Crawler</td><td><span class="en">scanner/crawler.py</span></td><td><span class="en">def extract_internal_links</span></td></tr>
+            <tr><td>Outdated Libraries</td><td><span class="en">scanner/tech_detector.py</span></td><td><span class="en">def detect_outdated_components</span></td></tr>
+            <tr><td>Auto-Fix Generator</td><td><span class="en">scanner/autofix.py</span></td><td><span class="en">def generate_autofix_pack</span></td></tr>
+            <tr><td>Score &amp; Grade</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def calculate_score</span></td></tr>
+            <tr><td>History &amp; Rate Limit</td><td><span class="en">scanner/storage.py</span></td><td><span class="en">def check_rate_limit</span></td></tr>
+            <tr><td>Flask API &amp; Export</td><td><span class="en">api/index.py</span></td><td><span class="en">def api_scan</span> / <span class="en">def api_export</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>7. تمام 14 ٹرمز کی آسان اردو تشریح (وائیوا کی تیاری)</h2>
+        <div class="step-box"><h3>1. SSRF Protection</h3><p><strong>کیا ہے؟</strong> ہیکر کے ذریعے اسکینر کو اپنے ہی پرائیویٹ سرور (<span class="en">localhost</span>) پر حملے کے لیے استعمال ہونے سے روکنا۔ <strong>کیوں؟</strong> تاکہ صرف پبلک ویب سائٹس اسکین ہوں۔</p></div>
+        <div class="step-box"><h3>2. SSL / TLS</h3><p><strong>کیا ہے؟</strong> ویب سائٹ کا HTTPS انکرپشن تالا۔ <strong>کیوں؟</strong> یہ چیک کرنے کے لیے کہ سرٹیفکیٹ اصلی ہے، ایکسپائر تو نہیں، اور HTTP سے HTTPS ری ڈائریکٹ کام کرتا ہے۔</p></div>
+        <div class="step-box"><h3>3. Security Headers</h3><p><strong>کیا ہے؟</strong> سرور کی طرف سے براؤزر کو بھیجی جانے والی سیکیورٹی ہدایات (CSP, HSTS, X-Frame-Options)۔ <strong>کیوں؟</strong> XSS اور Clickjacking روکنے کے لیے۔</p></div>
+        <div class="step-box"><h3>4. Cookies</h3><p><strong>کیا ہے؟</strong> یوزر لاگ ان سیشن کی فائلیں۔ <strong>کیوں؟</strong> HttpOnly، Secure اور SameSite چیک کر کے سیشن ہائی جیکنگ اور CSRF روکنے کے لیے۔</p></div>
+        <div class="step-box"><h3>5. Multi-Page Crawler</h3><p><strong>کیا ہے؟</strong> ویب سائٹ کے تمام اندرونی پیجز خودکار ڈھونڈ کر اسکین کرنے والا نظام۔ <strong>کیوں؟</strong> تاکہ ہر مسئلے کا Exact Page URL سامنے آ سکے۔</p></div>
+        <div class="step-box"><h3>6. Outdated Libraries</h3><p><strong>کیا ہے؟</strong> پرانے jQuery، Bootstrap یا WordPress ورژن (OWASP A06)۔ <strong>کیوں؟</strong> پرانے ورژنز میں معروف سیکیورٹی خامیاں ہوتی ہیں۔</p></div>
+        <div class="step-box"><h3>7. Auto-Fix Generator</h3><p><strong>کیا ہے؟</strong> خودکار طریقے سے <span class="en">Python Flask</span>، <span class="en">.htaccess</span>، Nginx اور Library Upgrade کوڈ بنانا۔ <strong>کیوں؟</strong> تاکہ ڈویلپر 1 کلک میں مسئلہ حل کر سکے۔</p></div>
+        <div class="step-box"><h3>8. Score &amp; Grade</h3><p><strong>کیا ہے؟</strong> 0–100 اسکور اور A+ سے F گریڈنگ سسٹم۔ <strong>کیوں؟</strong> ایک نظر میں ویب سائٹ کی مجموعی سیکیورٹی سمجھنے کے لیے۔</p></div>
+        <div class="step-box"><h3>9. HTTP / urllib Fetch</h3><p><strong>کیا ہے؟</strong> Python بیک اینڈ سے محفوظ GET ریکوئسٹ بھیجنے کا طریقہ۔ <strong>کیوں؟</strong> کیونکہ براؤزر CORS پابندی کی وجہ سے دوسری سائٹ کے ہیڈرز نہیں پڑھ سکتا۔</p></div>
+        <div class="step-box"><h3>10. CORS &amp; Disclosure</h3><p><strong>کیا ہے؟</strong> سرور کا اپنا ورژن (<span class="en">X-Powered-By</span>) لیک کرنا یا <span class="en">CORS *</span> کھلا چھوڑنا۔ <strong>کیوں؟</strong> ہیکرز کو معلومات جمع کرنے سے روکنے کے لیے۔</p></div>
+        <div class="step-box"><h3>11. HTML Passive Check</h3><p><strong>کیا ہے؟</strong> HTML کوڈ کو محفوظ طریقے سے پڑھ کر Mixed Content، غیر محفوظ فارم اور SRI کی کمی چیک کرنا۔</p></div>
+        <div class="step-box"><h3>12. History &amp; Rate Limit</h3><p><strong>کیا ہے؟</strong> پرانے اسکینز سیو کرنا اور 15 منٹ میں 25 اسکینز کی حد لگانا تاکہ سرور پر اسپیم نہ ہو۔</p></div>
+        <div class="step-box"><h3>13. Frontend API Call</h3><p><strong>کیا ہے؟</strong> JavaScript <span class="en">fetch()</span> کے ذریعے بغیر پیج ری لوڈ کیے Python Flask API (<span class="en">/api/scan</span>) سے ڈیٹا لینا۔</p></div>
+        <div class="step-box"><h3>14. Report Export</h3><p><strong>کیا ہے؟</strong> مکمل سیکیورٹی رپورٹ کو <strong>HTML</strong>، <strong>JSON</strong> یا <strong>PDF</strong> میں ڈاؤن لوڈ کرنا۔</p></div>
+      </section>
+    </div>
+
+    <!-- ================= ENGLISH DOCUMENTATION ================= -->
+    <div id="doc-en" class="hidden">
+      <section class="card">
+        <h1>DAST Shield (Python + Flask) — Complete Technical Documentation</h1>
+        <p>
+          <strong>DAST Shield</strong> is an ethical, non-destructive Dynamic Application Security Testing (DAST) and
+          Web Security Posture Auditor built in <strong>Python 3 + Flask</strong> and deployed on Vercel Serverless.
+          It audits live web applications externally (black-box) against <strong>OWASP Top 10 (2021)</strong> and
+          automatically generates tailored remediation code.
+        </p>
+        <div class="highlight">
+          <strong>Key Viva Distinction (SAST vs. DAST):</strong><br />
+          • <span class="en">SAST (Static Application Security Testing)</span>: Inspects source code without running the application.<br />
+          • <span class="en">DAST (Dynamic Application Security Testing — This Project)</span>: Sends safe <span class="en">HTTP/HTTPS</span> requests to a live running application to audit headers, TLS certificates, cookies, HTML posture, and outdated libraries.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>1. Where &amp; How to Add a Domain / URL</h2>
+        <ol>
+          <li>Open the <strong>New Scan</strong> tab on the homepage and enter the target URL (e.g., <span class="en">https://universityprojects.site</span>).</li>
+          <li>Choose the <strong>Scan Scope</strong>: <span class="en">Full Website Crawl (Up to 6 Pages)</span> or <span class="en">Single Page Only</span>.</li>
+          <li>Check the mandatory <strong>Authorization Confirmation</strong> checkbox to confirm permission.</li>
+          <li>For a live viva demo, click <span class="en">Use Built-In Demo Target</span> (fills <span class="en">/demo-target</span>) and click <span class="en">Start Security Scan</span>.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>2. Step-by-Step Workflow After Submitting a Domain</h2>
+        <div class="step-box"><h3>Step 1: URL Validation &amp; SSRF Protection (<span class="en">scanner/url_validator.py</span>)</h3><p>Uses Python's <span class="en">ipaddress</span> and <span class="en">socket.getaddrinfo</span> to verify every resolved IP is globally routable, blocking <span class="en">localhost</span> and private/reserved IP ranges.</p></div>
+        <div class="step-box"><h3>Step 2: Rate Limiting &amp; Non-Destructive urllib Fetch (<span class="en">scanner/http_client.py</span>)</h3><p>Enforces IP-based rate limiting (25 scans / 15 min) and sends safe read-only <span class="en">GET</span> requests with a 512 KB cap and hop-by-hop redirect SSRF validation.</p></div>
+        <div class="step-box"><h3>Step 3: Multi-Page Crawl + 5 Security Audits + Outdated Libraries (<span class="en">scanner/engine.py</span>)</h3><p>Audits SSL/TLS certificates, 7 OWASP Security Headers, Cookie attributes, CORS &amp; Server banners, Passive HTML, and outdated libraries (OWASP A06) across up to 6 internal pages, tagging every finding with its exact page URL.</p></div>
+        <div class="step-box"><h3>Step 4: OWASP Top 10 Scoring &amp; ⚡ Auto-Fix Generator (<span class="en">scanner/autofix.py</span>)</h3><p>Computes a 0–100 score and A+ to F grade, maps findings to OWASP Top 10 (2021), and generates tailored <span class="en">Python (Flask)</span>, <span class="en">.htaccess</span>, <span class="en">Nginx</span>, and <span class="en">HTML/SRI Library Upgrade</span> snippets.</p></div>
+        <div class="step-box"><h3>Step 5: History &amp; Report Export (<span class="en">scanner/storage.py</span> &amp; <span class="en">api/index.py</span>)</h3><p>Saves scan history and supports one-click <strong>HTML</strong>, <strong>JSON</strong>, and <strong>Print/PDF</strong> report exports.</p></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Live Viva Demonstration Script</h2>
+        <ol>
+          <li><strong>Vulnerable Target Demo:</strong> Click <span class="en">Use Built-In Demo Target</span> to scan <span class="en">/demo-target</span> — highlight the low score, outdated libraries (jQuery 1.12.4, Bootstrap 3.3.7, WordPress 5.4.2), exact page locations, and generated <strong>Auto-Fix Code</strong>.</li>
+          <li><strong>Hardened Target Demo:</strong> Scan <span class="en">https://universityprojects.site</span> itself — showcase the high <strong>A / A+</strong> grade and passed controls.</li>
+          <li><strong>Reporting Demo:</strong> Open <strong>Scan History</strong> and export a standalone <strong>HTML / JSON / PDF</strong> audit report.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>4. System Architecture &amp; Tech Stack</h2>
+        <ul>
+          <li><strong>Frontend (Presentation Tier):</strong> <span class="en">HTML5</span>, <span class="en">CSS3</span> (Dark Mode + Print CSS), and <span class="en">Vanilla JavaScript (Fetch API)</span>.</li>
+          <li><strong>Backend (Application Tier):</strong> <span class="en">Python 3 + Flask</span> using standard-library <span class="en">urllib</span>, <span class="en">ssl</span>, <span class="en">socket</span>, and <span class="en">ipaddress</span>.</li>
+          <li><strong>Hosting &amp; Data Tier:</strong> <span class="en">Vercel Serverless</span> connected to <span class="en">universityprojects.site</span> + <span class="en">/tmp</span> JSON &amp; <span class="en">localStorage</span> history persistence.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Complete Python Project File Map</h2>
+        <table>
+          <thead><tr><th>File Path</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td><span class="en">api/index.py</span></td><td>Main Flask WSGI entrypoint (REST API routes, hardened headers, demo target, HTML/JSON export).</td></tr>
+            <tr><td><span class="en">scanner/url_validator.py</span></td><td>DNS + <span class="en">ipaddress</span> SSRF protection blocking localhost and private IP ranges.</td></tr>
+            <tr><td><span class="en">scanner/http_client.py</span></td><td>Safe read-only <span class="en">urllib</span> HTTP/HTTPS client with hop-by-hop redirect SSRF validation.</td></tr>
+            <tr><td><span class="en">scanner/engine.py</span></td><td>Core Audit Engine: 7 OWASP Headers, SSL/TLS handshake, Cookies, CORS, Passive HTML, Scoring.</td></tr>
+            <tr><td><span class="en">scanner/crawler.py</span></td><td>Same-origin multi-page crawler (up to 6 pages) tagging exact page URLs per finding.</td></tr>
+            <tr><td><span class="en">scanner/tech_detector.py</span></td><td>OWASP A06 Outdated Frontend Library &amp; CMS detector (jQuery, Bootstrap, AngularJS, WordPress).</td></tr>
+            <tr><td><span class="en">scanner/autofix.py</span></td><td>Tailored Auto-Fix Code Generator (Python Flask, Apache .htaccess, Nginx, HTML/SRI Upgrades).</td></tr>
+            <tr><td><span class="en">scanner/storage.py</span> &amp; <span class="en">html_report.py</span></td><td>Serverless history store, IP rate limiter, and standalone HTML report generator.</td></tr>
+            <tr><td><span class="en">templates/</span> &amp; <span class="en">static/</span></td><td>Dark-mode dashboard UI, bilingual docs, and client-side SPA logic.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>6. Viva Code-Finder Cheat Sheet (Python)</h2>
+        <table>
+          <thead><tr><th>Viva Question / Feature</th><th>Open File</th><th>Search Keyword (<span class="en">Cmd+F / Ctrl+F</span>)</th></tr></thead>
+          <tbody>
+            <tr><td>SSRF Protection &amp; IP Blocking</td><td><span class="en">scanner/url_validator.py</span></td><td><span class="en">def validate_target_url</span></td></tr>
+            <tr><td>Safe HTTP/urllib Request</td><td><span class="en">scanner/http_client.py</span></td><td><span class="en">def fetch_once</span></td></tr>
+            <tr><td>7 HTTP Security Headers</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def analyze_headers</span></td></tr>
+            <tr><td>SSL/TLS Certificate &amp; HTTPS</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def analyze_tls</span></td></tr>
+            <tr><td>Cookie Security Flags</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def analyze_cookies</span></td></tr>
+            <tr><td>Multi-Page Website Crawler</td><td><span class="en">scanner/crawler.py</span></td><td><span class="en">def extract_internal_links</span></td></tr>
+            <tr><td>Outdated Library Detector</td><td><span class="en">scanner/tech_detector.py</span></td><td><span class="en">def detect_outdated_components</span></td></tr>
+            <tr><td>Auto-Fix Code Generator</td><td><span class="en">scanner/autofix.py</span></td><td><span class="en">def generate_autofix_pack</span></td></tr>
+            <tr><td>Score &amp; Grade Calculation</td><td><span class="en">scanner/engine.py</span></td><td><span class="en">def calculate_score</span></td></tr>
+            <tr><td>History &amp; Rate Limiting</td><td><span class="en">scanner/storage.py</span></td><td><span class="en">def check_rate_limit</span></td></tr>
+            <tr><td>Flask API &amp; Report Export</td><td><span class="en">api/index.py</span></td><td><span class="en">def api_scan</span> / <span class="en">def api_export</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>7. All 14 Core Concepts Explained (Viva Study Guide)</h2>
+        <div class="step-box"><h3>1. SSRF Protection</h3><p><strong>What it is:</strong> Prevents attackers from tricking our scanner into probing internal/private servers (<span class="en">localhost</span>, <span class="en">192.168.x.x</span>). <strong>Why used:</strong> Essential security safeguard for any live web scanner.</p></div>
+        <div class="step-box"><h3>2. SSL / TLS</h3><p><strong>What it is:</strong> Cryptographic protocol enabling HTTPS encryption. <strong>Why used:</strong> Audits certificate trust, expiry days, TLS version, and HTTP-to-HTTPS redirection to stop MITM attacks.</p></div>
+        <div class="step-box"><h3>3. Security Headers</h3><p><strong>What it is:</strong> HTTP response directives (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP). <strong>Why used:</strong> Hardens browsers against XSS, Clickjacking, and MIME-sniffing.</p></div>
+        <div class="step-box"><h3>4. Cookies</h3><p><strong>What it is:</strong> Session tokens stored by the browser. <strong>Why used:</strong> Verifies <span class="en">HttpOnly</span>, <span class="en">Secure</span>, and <span class="en">SameSite</span> flags to prevent session hijacking and CSRF.</p></div>
+        <div class="step-box"><h3>5. Multi-Page Crawler</h3><p><strong>What it is:</strong> Automated same-domain link discovery scanning up to 6 pages. <strong>Why used:</strong> Pinpoints exact page URLs where vulnerabilities or outdated libraries exist across the site.</p></div>
+        <div class="step-box"><h3>6. Outdated Libraries</h3><p><strong>What it is:</strong> Legacy frontend frameworks/CMS versions (jQuery, Bootstrap, AngularJS, WordPress — OWASP A06). <strong>Why used:</strong> Outdated components carry known CVEs and DOM XSS risks.</p></div>
+        <div class="step-box"><h3>7. Auto-Fix Generator</h3><p><strong>What it is:</strong> Automatically generates tailored <span class="en">Python (Flask)</span>, <span class="en">.htaccess</span>, Nginx, and HTML/SRI upgrade code. <strong>Why used:</strong> Turns passive audit findings into instant, actionable fixes for developers.</p></div>
+        <div class="step-box"><h3>8. Score &amp; Grade</h3><p><strong>What it is:</strong> Weighted 0–100 score and A+ to F rating. <strong>Why used:</strong> Summarizes technical findings into an executive-friendly security posture metric.</p></div>
+        <div class="step-box"><h3>9. HTTP / urllib Fetch</h3><p><strong>What it is:</strong> Server-side Python <span class="en">urllib</span> GET client. <strong>Why used:</strong> Browsers block cross-origin header reading via CORS, so server-side Python safely fetches full headers and HTML.</p></div>
+        <div class="step-box"><h3>10. CORS &amp; Disclosure</h3><p><strong>What it is:</strong> Checks exposed server banners (<span class="en">X-Powered-By</span>, <span class="en">Server</span>) and wildcard <span class="en">Access-Control-Allow-Origin: *</span>. <strong>Why used:</strong> Minimizes reconnaissance data leaked to attackers.</p></div>
+        <div class="step-box"><h3>11. HTML Passive Check</h3><p><strong>What it is:</strong> Non-destructive inspection of HTML markup. <strong>Why used:</strong> Flags Mixed Content, insecure HTTP form actions, missing SRI attributes, and reverse tabnabbing links.</p></div>
+        <div class="step-box"><h3>12. History &amp; Rate Limit</h3><p><strong>What it is:</strong> Serverless history storage plus IP rate limiting (25 scans / 15 min). <strong>Why used:</strong> Enables reviewing past audits while protecting the live app from abuse.</p></div>
+        <div class="step-box"><h3>13. Frontend API Call</h3><p><strong>What it is:</strong> Asynchronous JavaScript <span class="en">fetch()</span> calls to Flask <span class="en">/api/scan</span>. <strong>Why used:</strong> Delivers a fast, modern single-page dashboard experience without reloads.</p></div>
+        <div class="step-box"><h3>14. Report Export</h3><p><strong>What it is:</strong> One-click export to <strong>HTML</strong>, <strong>JSON</strong>, and <strong>PDF</strong>. <strong>Why used:</strong> Produces portable audit deliverables for developers, auditors, and evaluators.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const VIVA_DATA = {{ viva_json|safe }};
+    let currentLang = 'ur';
+    const docHtml = document.getElementById('docHtml');
+    const docUr = document.getElementById('doc-ur');
+    const docEn = document.getElementById('doc-en');
+    const topbarTitle = document.getElementById('topbarTitle');
+    const searchHeading = document.getElementById('searchHeading');
+    const searchSub = document.getElementById('searchSub');
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const searchInput = document.getElementById('vivaSearchInput');
+    const clearBtn = document.getElementById('vivaClearBtn');
+    const pillsWrap = document.getElementById('quickPills');
+    const resultsWrap = document.getElementById('vivaResults');
+
+    const STOP_WORDS = new Set([
+      'ka','ki','ke','ko','me','mein','se','hai','ha','hain','ho','hota','hoti','hote',
+      'do','de','dein','nikal','kar','karo','karen','muje','mujhe','batao','dikhao','dekhao',
+      'code','show','give','the','how','what','where','when','why','is','are','in','on','of',
+      'to','for','a','an','wala','wali','wale','kese','kaise','kia','kya','y','ye','yeh',
+      'us','per','par','b','bhi','please','pls','or','and','r','aur','k','ne','tu','tum'
+    ]);
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ur';
+      docHtml.lang = currentLang;
+      docHtml.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      docUr.classList.toggle('hidden', currentLang === 'en');
+      docEn.classList.toggle('hidden', currentLang !== 'en');
+      langButtons.forEach((b) => b.classList.toggle('active', b.dataset.lang === currentLang));
+      if (currentLang === 'en') {
+        topbarTitle.textContent = '🛡️ DAST Shield (Python) — Full Documentation & Viva Code Finder';
+        searchHeading.textContent = '🔍 Instant Viva Code & Answer Finder (Python)';
+        searchSub.innerHTML = 'Type any viva question or keyword (e.g., <span class="en">ssrf</span>, <span class="en">ssl</span>, <span class="en">headers</span>, <span class="en">cookie</span>, <span class="en">crawler</span>, <span class="en">autofix</span>) to instantly pull up the explanation and live Python code.';
+      } else {
+        topbarTitle.textContent = '🛡️ DAST Shield (Python) — مکمل اردو گائیڈ اور Viva Code Finder';
+        searchHeading.textContent = '🔍 Instant Viva Code & Answer Finder (فوری Python کوڈ سرچ بار)';
+        searchSub.innerHTML = 'وائیوا میں سر جو بھی پوچھیں، بس یہاں لفظ یا پورا جملہ لکھیں (مثلاً <span class="en">ssrf ka code do</span>، <span class="en">ssl</span>، <span class="en">cookie</span>، <span class="en">crawler</span>، <span class="en">autofix</span>) — فوری جواب اور اصل <strong>Python کوڈ</strong> نیچے نکل آئے گا!';
+      }
+      if (searchInput.value.trim()) runSearch(searchInput.value);
+    }
+
+    langButtons.forEach((btn) => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+
+    function renderPills() {
+      pillsWrap.innerHTML = VIVA_DATA.map((item, i) =>
+        `<button type="button" class="q-pill" data-idx="${i}">${esc(item.tag)}</button>`
+      ).join('');
+    }
+
+    function renderMatches(items) {
+      if (!items.length) {
+        resultsWrap.innerHTML = currentLang === 'en'
+          ? '<div class="viva-item">No matching topic found — try <span class="en">ssl</span>, <span class="en">ssrf</span>, <span class="en">headers</span>, <span class="en">crawler</span>, <span class="en">autofix</span>.</div>'
+          : '<div class="viva-item">کوئی نتیجہ نہیں ملا — <span class="en">ssl</span>, <span class="en">ssrf</span>, <span class="en">headers</span>, <span class="en">crawler</span>, <span class="en">autofix</span> لکھ کر دیکھیں۔</div>';
+        return;
+      }
+      resultsWrap.innerHTML = items.map((item) => {
+        const title = currentLang === 'en' ? item.title_en : item.title_ur;
+        const answer = currentLang === 'en' ? item.answer_en : item.answer_ur;
+        return `
+        <div class="viva-item">
+          <div class="viva-item-head">
+            <strong style="color:#38bdf8;font-size:17px;">${esc(title)}</strong>
+            <span class="en">${esc(item.file)} (Line ${item.line}) &rarr; ${esc(item.fn)}</span>
+          </div>
+          <p style="margin:6px 0 8px;">${esc(answer)}</p>
+          <pre class="code-wrap"><code>${esc(item.code)}</code></pre>
+        </div>`;
+      }).join('');
+    }
+
+    function runSearch(query) {
+      const q = (query || '').trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\s\.\-\/_+]/g, ' ');
+      if (!q) { resultsWrap.innerHTML = ''; return; }
+      const rawTokens = q.split(/\s+/).filter(Boolean);
+      const meaningful = rawTokens.filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+      const tokens = meaningful.length ? meaningful : rawTokens;
+
+      const scored = VIVA_DATA.map((item) => {
+        const hay = (item.keywords + ' ' + item.title_en + ' ' + item.title_ur + ' ' + item.answer_en + ' ' + item.answer_ur + ' ' + item.file + ' ' + item.fn).toLowerCase();
+        const tagLower = item.tag.toLowerCase();
+        let score = 0;
+        for (const t of tokens) {
+          if (tagLower.includes(t)) score += 5;
+          if (item.keywords.toLowerCase().includes(t)) score += 3;
+          else if (hay.includes(t)) score += 1;
+        }
+        return { item, score };
+      }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+
+      renderMatches(scored.map((x) => x.item));
+    }
+
+    searchInput.addEventListener('input', () => {
+      document.querySelectorAll('.q-pill').forEach((p) => p.classList.remove('active'));
+      runSearch(searchInput.value);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      resultsWrap.innerHTML = '';
+      document.querySelectorAll('.q-pill').forEach((p) => p.classList.remove('active'));
+      searchInput.focus();
+    });
+
+    pillsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('.q-pill');
+      if (!btn) return;
+      const item = VIVA_DATA[Number(btn.dataset.idx)];
+      if (!item) return;
+      document.querySelectorAll('.q-pill').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      searchInput.value = item.tag;
+      renderMatches([item]);
+    });
+
+    renderPills();
+  </script>
+</body>
+</html>

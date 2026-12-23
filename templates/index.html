@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAST Shield (Python) — Dynamic Application Security Testing</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🛡️</div>
+      <div>
+        <h1>DAST Shield <span class="py-badge">Python</span></h1>
+        <p class="subtitle">Non-Destructive Dynamic Application Security Testing &amp; OWASP Posture Auditor</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Primary Navigation">
+      <button type="button" class="tab-btn active" data-tab="scanner">New Scan</button>
+      <button type="button" class="tab-btn" data-tab="history">Scan History <span id="historyCount" class="pill">0</span></button>
+      <button type="button" class="tab-btn" data-tab="about">Methodology</button>
+      <a href="/docs" class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;">📖 اردو / English Docs</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-scanner" class="tab-panel active">
+      <div class="card scan-card">
+        <div class="card-header">
+          <h2>Run Dynamic Security Assessment</h2>
+          <span class="badge-ethical">Python / Flask &bull; Non-Destructive</span>
+        </div>
+        <form id="scanForm" class="scan-form">
+          <div class="input-row">
+            <input type="url" id="targetUrl" name="url" placeholder="https://example.com" required autocomplete="url" />
+            <select id="crawlMode" aria-label="Scan Scope" class="scope-select">
+              <option value="crawl" selected>Full Website Crawl (Up to 6 Pages)</option>
+              <option value="single">Single Page Only (Fast)</option>
+            </select>
+            <button type="submit" id="scanBtn" class="btn-primary">Start Security Scan</button>
+          </div>
+          <div class="form-footer">
+            <label class="checkbox-label">
+              <input type="checkbox" id="authCheck" required />
+              <span>I confirm I own this web application or have explicit authorization to perform a non-destructive security assessment.</span>
+            </label>
+            <button type="button" id="fillDemoBtn" class="btn-ghost">Use Built-In Demo Target</button>
+          </div>
+        </form>
+
+        <div id="scanStatus" class="status-banner hidden" role="status"></div>
+        <div id="scanError" class="error-banner hidden" role="alert"></div>
+      </div>
+
+      <div id="resultsSection" class="hidden">
+        <div class="card summary-card">
+          <div class="summary-top">
+            <div>
+              <div class="target-label">PYTHON DAST ASSESSMENT REPORT</div>
+              <h2 id="resTargetUrl" class="target-url"></h2>
+              <div id="resMeta" class="meta-line"></div>
+            </div>
+            <div class="score-wrap">
+              <div id="resGrade" class="grade-badge">A</div>
+              <div class="score-text">
+                <div id="resScore" class="score-num">100/100</div>
+                <div id="resRisk" class="risk-label">Low Risk</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="export-bar no-print">
+            <button type="button" id="exportHtmlBtn" class="btn-secondary">Download HTML Report</button>
+            <button type="button" id="exportJsonBtn" class="btn-secondary">Download JSON</button>
+            <button type="button" id="printPdfBtn" class="btn-secondary">Print / Save PDF</button>
+          </div>
+
+          <div class="severity-grid">
+            <div class="sev-box sev-critical"><strong id="cntCritical">0</strong><span>Critical</span></div>
+            <div class="sev-box sev-high"><strong id="cntHigh">0</strong><span>High</span></div>
+            <div class="sev-box sev-medium"><strong id="cntMedium">0</strong><span>Medium</span></div>
+            <div class="sev-box sev-low"><strong id="cntLow">0</strong><span>Low</span></div>
+            <div class="sev-box sev-info"><strong id="cntInfo">0</strong><span>Info</span></div>
+            <div class="sev-box sev-passed"><strong id="cntPassed">0</strong><span>Passed</span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>TLS / Transport Details</h3>
+            <div id="tlsDetails" class="kv-list"></div>
+          </div>
+          <div class="card">
+            <h3>OWASP Top 10 (2021) Mapping</h3>
+            <div id="owaspDetails" class="owasp-list"></div>
+          </div>
+        </div>
+
+        <div class="card autofix-card" id="autofixCard">
+          <div class="card-header">
+            <div>
+              <h3>⚡ Auto-Fix Code Generator</h3>
+              <div id="autofixSubtitle" class="meta-line">Ready-to-paste server &amp; library remediation tailored to the issues detected above.</div>
+            </div>
+            <div class="autofix-actions no-print">
+              <button type="button" id="copyFixBtn" class="btn-secondary">Copy Code</button>
+              <button type="button" id="downloadFixBtn" class="btn-secondary">Download Config</button>
+            </div>
+          </div>
+          <div class="autofix-tabs no-print" role="tablist">
+            <button type="button" class="fix-tab active" data-fix="python">Python (Flask)</button>
+            <button type="button" class="fix-tab" data-fix="htaccess">Apache (.htaccess)</button>
+            <button type="button" class="fix-tab" data-fix="nginx">Nginx (nginx.conf)</button>
+            <button type="button" class="fix-tab" data-fix="libraries">Library Upgrades (HTML/SRI)</button>
+          </div>
+          <div id="autofixBadges" class="fix-badges"></div>
+          <pre id="autofixCode" class="code-block"><code></code></pre>
+        </div>
+
+        <div class="card" id="crawledPagesCard">
+          <h3>🌐 Crawled Website Pages (<span id="pagesScannedTotal">1</span>)</h3>
+          <div id="crawledPagesList" class="pages-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Security Findings (<span id="findingsTotal">0</span>)</h3>
+            <div class="filter-bar no-print">
+              <select id="severityFilter" aria-label="Filter by severity">
+                <option value="ALL">All Severities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+                <option value="Info">Info</option>
+              </select>
+            </div>
+          </div>
+          <div id="findingsList" class="findings-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Passed Security Controls (<span id="passedTotal">0</span>)</h3>
+          <div id="passedList" class="passed-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Inspected HTTP Response Headers</h3>
+          <div id="headersTable" class="headers-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Saved Scan History</h2>
+          <input type="search" id="historySearch" class="search-input" placeholder="Search by domain or URL..." />
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-about" class="tab-panel">
+      <div class="card prose">
+        <h2>About DAST Shield (Python / Flask Edition)</h2>
+        <p>
+          <strong>DAST Shield</strong> is a non-destructive Dynamic Application Security Testing (DAST) platform built in
+          <strong>Python 3 + Flask</strong>, aligned with the <strong>OWASP Top 10 (2021)</strong> and deployed live on
+          Vercel Serverless connected to a custom domain.
+        </p>
+        <h3>Security Modules</h3>
+        <ul>
+          <li><strong>Transport &amp; TLS Security:</strong> Python <code>ssl</code> + <code>socket</code> handshake audit for HTTPS, CA trust, expiry days, and HTTP redirect.</li>
+          <li><strong>HTTP Security Headers:</strong> Audits HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and COOP.</li>
+          <li><strong>Cookie Hardening:</strong> Verifies <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite</code> attributes.</li>
+          <li><strong>Multi-Page Crawler &amp; Outdated Component Detector (OWASP A06):</strong> Crawls same-origin internal pages, flags outdated libraries (jQuery, Bootstrap, AngularJS, Lodash, WordPress), and pinpoints exact page URLs.</li>
+          <li><strong>Auto-Fix Code Generator:</strong> Generates copy-pasteable fixes for Python (Flask), Apache (<code>.htaccess</code>), Nginx, and HTML/SRI Library Upgrades.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    DAST Shield (Python / Flask Edition) &mdash; Non-Destructive Dynamic Application Security Testing Project
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
