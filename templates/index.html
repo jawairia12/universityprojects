@@ -18,6 +18,7 @@
     <nav class="nav-tabs" aria-label="Primary Navigation">
       <button type="button" class="tab-btn active" data-tab="scanner">New Scan</button>
       <button type="button" class="tab-btn" data-tab="history">Scan History <span id="historyCount" class="pill">0</span></button>
+      <button type="button" class="tab-btn" data-tab="compare">⚖️ Compare</button>
       <button type="button" class="tab-btn" data-tab="about">Methodology</button>
       <a href="/docs" class="tab-btn" style="text-decoration:none;display:inline-flex;align-items:center;">📖 اردو / English Docs</a>
     </nav>
@@ -158,6 +159,51 @@
           <input type="search" id="historySearch" class="search-input" placeholder="Search by domain or URL..." />
         </div>
         <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>⚖️ Before vs. After Scan Comparison</h2>
+            <div class="meta-line">Compare any two saved scans side-by-side to track security score improvements and resolved vulnerabilities.</div>
+          </div>
+        </div>
+        <div class="compare-controls">
+          <div class="compare-col">
+            <label for="compareBeforeSelect" class="compare-label">Before Scan (Baseline)</label>
+            <select id="compareBeforeSelect" class="compare-select"></select>
+          </div>
+          <div class="compare-col">
+            <label for="compareAfterSelect" class="compare-label">After Scan (Updated / Target)</label>
+            <select id="compareAfterSelect" class="compare-select"></select>
+          </div>
+          <button type="button" id="runCompareBtn" class="btn-primary">Compare Scans</button>
+        </div>
+        <div id="compareError" class="error-banner hidden" role="alert"></div>
+      </div>
+
+      <div id="compareResults" class="hidden">
+        <div class="card">
+          <div id="compareBanner" class="compare-banner"></div>
+          <div id="compareSeverityGrid" class="severity-grid" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>✅ Fixed / Resolved Issues (<span id="fixedCount">0</span>)</h3>
+          <div id="fixedList" class="findings-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>🆕 Newly Introduced Issues (<span id="newIssuesCount">0</span>)</h3>
+          <div id="newIssuesList" class="findings-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>⚠️ Remaining Issues (<span id="remainingCount">0</span>)</h3>
+          <div id="remainingList" class="findings-list"></div>
+        </div>
       </div>
     </section>
 
