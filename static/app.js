@@ -23,6 +23,11 @@ const autofixBadgesEl = document.getElementById('autofixBadges');
 const autofixSubtitleEl = document.getElementById('autofixSubtitle');
 const copyFixBtn = document.getElementById('copyFixBtn');
 const downloadFixBtn = document.getElementById('downloadFixBtn');
+const compareBeforeSelect = document.getElementById('compareBeforeSelect');
+const compareAfterSelect = document.getElementById('compareAfterSelect');
+const runCompareBtn = document.getElementById('runCompareBtn');
+const compareError = document.getElementById('compareError');
+const compareResults = document.getElementById('compareResults');
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -67,6 +72,7 @@ function switchTab(tabName) {
   tabButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tabName));
   tabPanels.forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${tabName}`));
   if (tabName === 'history') renderHistoryList();
+  if (tabName === 'compare') populateCompareSelectors();
 }
 
 tabButtons.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -350,5 +356,99 @@ historyList.addEventListener('click', (e) => {
     renderHistoryList();
   }
 });
+
+function populateCompareSelectors() {
+  const scans = getLocalHistory();
+  compareError.classList.add('hidden');
+  if (scans.length < 2) {
+    compareBeforeSelect.innerHTML = '<option value="">Run at least 2 scans to compare</option>';
+    compareAfterSelect.innerHTML = '<option value="">Run at least 2 scans to compare</option>';
+    runCompareBtn.disabled = true;
+    compareResults.classList.add('hidden');
+    return;
+  }
+  runCompareBtn.disabled = false;
+  const opts = scans.map((s) => {
+    const label = `${s.target?.finalUrl || 'Unknown'} — ${s.stats?.score ?? 0}/100 (${s.stats?.grade || 'F'}) [${new Date(s.scannedAt).toLocaleTimeString()}]`;
+    return `<option value="${escapeHtml(s.id)}">${escapeHtml(label)}</option>`;
+  }).join('');
+  compareBeforeSelect.innerHTML = opts;
+  compareAfterSelect.innerHTML = opts;
+  compareBeforeSelect.selectedIndex = Math.min(1, scans.length - 1);
+  compareAfterSelect.selectedIndex = 0;
+}
+
+function renderDiffList(containerId, items, cardClass, emptyMsg) {
+  const el = document.getElementById(containerId);
+  if (!items || !items.length) {
+    el.innerHTML = `<div class="passed-item">${escapeHtml(emptyMsg)}</div>`;
+    return;
+  }
+  el.innerHTML = items.map((f) => `
+    <div class="finding-card ${cardClass}">
+      <div class="finding-top">
+        <span class="sev-pill ${escapeHtml(f.severity)}">${escapeHtml(f.severity)}</span>
+        <strong>${escapeHtml(f.title)}</strong>
+        <span class="owasp-tag">${escapeHtml(f.owasp || f.category || '')}</span>
+      </div>
+      ${f.pageUrl ? `<div class="loc-badge">📍 Page: ${escapeHtml(f.pageUrl)}</div>` : ''}
+      <p class="finding-desc">${escapeHtml(f.description || '')}</p>
+    </div>`).join('');
+}
+
+if (runCompareBtn) {
+  runCompareBtn.addEventListener('click', async () => {
+    compareError.classList.add('hidden');
+    const scans = getLocalHistory();
+    const beforeScan = scans.find((s) => s.id === compareBeforeSelect.value);
+    const afterScan = scans.find((s) => s.id === compareAfterSelect.value);
+    if (!beforeScan || !afterScan) {
+      compareError.textContent = 'Please select two valid scans to compare.';
+      compareError.classList.remove('hidden');
+      return;
+    }
+    try {
+      const res = await fetch('/api/compare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ before: beforeScan, after: afterScan })
+      });
+      const diff = await res.json();
+      if (!res.ok) throw new Error(diff.error || 'Comparison failed.');
+
+      compareResults.classList.remove('hidden');
+      const banner = document.getElementById('compareBanner');
+      banner.className = `compare-banner ${diff.scoreDelta > 0 ? 'improved' : diff.scoreDelta < 0 ? 'regressed' : ''}`;
+      const sign = diff.scoreDelta > 0 ? '+' : '';
+      const deltaClass = diff.scoreDelta > 0 ? 'up' : diff.scoreDelta < 0 ? 'down' : '';
+
+      banner.innerHTML = `
+        <div>
+          <div class="target-label">BEFORE vs. AFTER SECURITY DIFF</div>
+          <div style="margin-top:4px;"><strong>Before:</strong> ${escapeHtml(diff.before.url)} (${diff.before.score}/100 &bull; Grade ${escapeHtml(diff.before.grade)})</div>
+          <div><strong>After:</strong> ${escapeHtml(diff.after.url)} (${diff.after.score}/100 &bull; Grade ${escapeHtml(diff.after.grade)})</div>
+        </div>
+        <div class="delta-pill ${deltaClass}">${sign}${diff.scoreDelta} pts (${escapeHtml(diff.verdict)})</div>
+      `;
+
+      const sevOrder = ['Critical', 'High', 'Medium', 'Low', 'Info', 'Passed'];
+      document.getElementById('compareSeverityGrid').innerHTML = sevOrder.map((sev) => {
+        const d = diff.severityDeltas[sev] || { before: 0, after: 0 };
+        return `<div class="sev-box sev-${sev.toLowerCase()}"><strong>${d.before} &rarr; ${d.after}</strong><span>${sev}</span></div>`;
+      }).join('');
+
+      document.getElementById('fixedCount').textContent = (diff.fixedIssues || []).length;
+      document.getElementById('newIssuesCount').textContent = (diff.newIssues || []).length;
+      document.getElementById('remainingCount').textContent = (diff.remainingIssues || []).length;
+
+      renderDiffList('fixedList', diff.fixedIssues, 'diff-card-fixed', 'No issues were resolved between these two scans.');
+      renderDiffList('newIssuesList', diff.newIssues, 'diff-card-new', 'No new vulnerabilities were introduced!');
+      renderDiffList('remainingList', diff.remainingIssues, 'diff-card-rem', 'Zero remaining shared issues!');
+    } catch (err) {
+      compareError.textContent = err.message || 'Comparison failed.';
+      compareError.classList.remove('hidden');
+    }
+  });
+}
 
 renderHistoryList();
