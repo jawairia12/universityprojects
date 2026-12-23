@@ -14,6 +14,7 @@ if ROOT_DIR not in sys.path:
 
 from flask import Flask, Response, jsonify, make_response, render_template, request
 
+from scanner.comparator import compare_scans
 from scanner.engine import run_security_scan
 from scanner.html_report import generate_html_report
 from scanner.storage import (
@@ -39,6 +40,7 @@ def _extract_python_snippet(rel_path: str, marker: str, max_lines: int = 26) -> 
         "scanner/crawler.py",
         "scanner/tech_detector.py",
         "scanner/autofix.py",
+        "scanner/comparator.py",
         "scanner/storage.py",
         "scanner/html_report.py",
         "api/index.py",
@@ -208,6 +210,17 @@ def _build_viva_index() -> list:
             "marker": "scanForm.addEventListener",
         },
         {
+            "tag": "Scan Comparison (Diff)",
+            "keywords": "compare comparison diff before after side by side improvement fixed delta",
+            "title_ur": "Before vs. After اسکین کمپریزن (Side-by-Side Diff)",
+            "title_en": "Before vs. After Scan Comparison (Diff Engine)",
+            "answer_ur": "کسی بھی دو اسکینز کا موازنہ کر کے سیکیورٹی اسکور کا فرق (+Points)، حل شدہ مسائل (Fixed)، نئے مسائل (New) اور باقی مسائل دکھاتا ہے۔",
+            "answer_en": "Compares any two scan reports side-by-side to compute score delta, severity changes, fixed issues, newly introduced issues, and remaining findings.",
+            "file": "scanner/comparator.py",
+            "fn": "compare_scans",
+            "marker": "def compare_scans",
+        },
+        {
             "tag": "Report Export",
             "keywords": "flask api route endpoint export report html json pdf print download",
             "title_ur": "رپورٹ ایکسپورٹ (HTML / JSON / PDF)",
@@ -307,6 +320,18 @@ def api_scan():
         result = run_security_scan(url, crawl_site=crawl_site, max_pages=6)
         save_scan(result)
         return jsonify(result), 201
+    except Exception as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
+@app.route("/api/compare", methods=["POST"])
+def api_compare():
+    payload = request.get_json(silent=True) or {}
+    before_scan = payload.get("before")
+    after_scan = payload.get("after")
+    try:
+        diff = compare_scans(before_scan, after_scan)
+        return jsonify(diff), 200
     except Exception as exc:
         return jsonify({"error": str(exc)}), 400
 
